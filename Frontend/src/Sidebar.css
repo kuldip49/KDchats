@@ -1,0 +1,195 @@
+/* ===== Sidebar — Glassmorphism ===== */
+.sidebar {
+    background: rgba(13, 17, 23, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: var(--text-secondary);
+    height: 100vh;
+    width: 300px;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid var(--border);
+    position: relative;
+    z-index: 10;
+    animation: slideInLeft 0.5s ease-out;
+}
+
+/* New Chat Button — 3D Tilt */
+button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 16px 12px 8px 12px;
+    padding: 14px 18px;
+    border-radius: var(--radius-lg);
+    background: var(--gradient-surface);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+    perspective: 600px;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.1), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+    border-radius: var(--radius-lg);
+    opacity: 0;
+    transition: opacity var(--transition-smooth);
+}
+
+button:hover::before {
+    opacity: 1;
+}
+
+/* Sidebar Brand Text */
+.sidebarBrand {
+    font-size: 1rem;
+    font-weight: 700;
+    background: var(--gradient-brand);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.3px;
+}
+
+.sidebarBrand i {
+    -webkit-text-fill-color: var(--accent-1);
+    margin-right: 4px;
+}
+
+button span {
+    font-size: 18px;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+}
+
+button:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px) rotateX(2deg);
+}
+
+button:hover span {
+    color: var(--accent-1);
+}
+
+button:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Thread History */
+.history {
+    margin: 0;
+    padding: 8px 12px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.history li {
+    list-style-type: none;
+    cursor: pointer;
+    padding: 11px 14px;
+    margin-bottom: 3px;
+    font-size: 0.85rem;
+    font-weight: 400;
+    border-radius: var(--radius-md);
+    position: relative;
+    color: var(--text-secondary);
+    transition: all var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.threadTitle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    min-width: 0;
+}
+
+.threadIcon {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.history li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--gradient-brand);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    transform: scaleY(0);
+    transition: transform var(--transition-bounce);
+}
+
+.history li:hover {
+    background: rgba(167, 139, 250, 0.06);
+    color: var(--text-primary);
+}
+
+.history li:hover::before {
+    transform: scaleY(1);
+}
+
+/* Sidebar Footer */
+.sign {
+    padding: 16px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-align: center;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    background: rgba(13, 17, 23, 0.5);
+    letter-spacing: 0.5px;
+}
+
+/* Delete Icon */
+.fa-trash {
+    opacity: 0;
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+    font-size: 0.75rem;
+}
+
+.history li:hover .fa-trash {
+    opacity: 1;
+}
+
+.fa-trash:hover {
+    color: #f87171 !important;
+    transform: scale(1.1);
+}
+
+/* Active Thread — Neon Glow */
+.highlighted {
+    background: rgba(139, 92, 246, 0.1) !important;
+    color: var(--accent-1) !important;
+    font-weight: 500;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.highlighted::before {
+    transform: scaleY(1) !important;
+}

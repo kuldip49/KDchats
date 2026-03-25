@@ -1,0 +1,268 @@
+/* ===== Chat Area ===== */
+.chats {
+    width: 100%;
+    max-width: 800px;
+    overflow-y: auto;
+    padding: 5rem 1rem 7rem 1rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 1;
+}
+
+.chats::-webkit-scrollbar {
+    width: 4px;
+}
+.chats::-webkit-scrollbar-track {
+    background: transparent;
+}
+.chats::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.2);
+    border-radius: var(--radius-full);
+}
+
+/* ===== User Message — 3D Depth ===== */
+.userDiv {
+    display: flex;
+    justify-content: flex-end;
+    animation: fadeInUp 0.4s ease-out;
+}
+
+.userMessage {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(99, 102, 241, 0.15));
+    color: var(--text-primary);
+    padding: 14px 22px;
+    border-radius: 20px 20px 4px 20px;
+    max-width: 80%;
+    width: fit-content;
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.6;
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    box-shadow: 
+        0 4px 16px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    position: relative;
+}
+
+/* ===== AI Response — Fade In ===== */
+.gptDiv {
+    text-align: left;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-primary);
+    padding: 0 16px;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.gptDiv p {
+    margin-bottom: 0.75rem;
+    font-weight: 300;
+}
+
+.gptDiv strong {
+    font-weight: 600;
+    color: var(--accent-1);
+}
+
+/* Markdown headings */
+.gptDiv h1, .gptDiv h2, .gptDiv h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* ===== Code Blocks — Glowing ===== */
+.codeBlockWrap {
+    position: relative;
+    margin: 1rem 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.05);
+}
+
+.codeHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 14px;
+    background: rgba(22, 27, 34, 0.95);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+}
+
+.codeLang {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--accent-1);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.copyBtn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    margin: 0;
+}
+
+.copyBtn:hover {
+    color: var(--text-primary);
+    background: rgba(139, 92, 246, 0.2);
+    border-color: rgba(139, 92, 246, 0.4);
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.15);
+    transform: none;
+}
+
+.copyBtn .fa-check {
+    color: #4ade80;
+}
+
+.hljs {
+    border-radius: 0 !important;
+    padding: 1.2rem !important;
+    background: rgba(7, 9, 15, 0.9) !important;
+    border: none;
+    box-shadow: none;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.gptDiv pre {
+    white-space: pre-wrap;
+    margin: 0;
+}
+
+.gptDiv ul, .gptDiv ol {
+    padding-left: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.gptDiv li {
+    margin-bottom: 0.4rem;
+    font-weight: 300;
+}
+
+.gptDiv code:not(.hljs):not([class*="language-"]) {
+    background: rgba(139, 92, 246, 0.12);
+    color: var(--accent-1);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.85em;
+    font-weight: 500;
+}
+
+/* ===== Welcome Header ===== */
+.chatsHeader {
+    text-align: center;
+    margin-top: auto;
+    margin-bottom: auto;
+    animation: fadeInUp 0.7s ease-out;
+}
+
+.greeting {
+    font-size: 2.8rem;
+    font-weight: 800;
+    background: var(--gradient-brand);
+    background-size: 200% 200%;
+    animation: gradientShift 4s ease infinite;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+}
+
+.greetWave {
+    display: inline-block;
+    animation: float 2s ease-in-out infinite;
+    -webkit-text-fill-color: initial;
+}
+
+.greetSub {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.3px;
+}
+
+/* ===== Quick Prompt Cards — 3D Tilt ===== */
+.quickPrompts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    max-width: 800px;
+    margin: 0 auto;
+    perspective: 1000px;
+}
+
+.promptCard {
+    background: rgba(22, 27, 34, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    text-align: left;
+    cursor: pointer;
+    transition: all var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.6s ease-out both;
+}
+
+.promptCard:nth-child(1) { animation-delay: 0.1s; }
+.promptCard:nth-child(2) { animation-delay: 0.2s; }
+.promptCard:nth-child(3) { animation-delay: 0.3s; }
+.promptCard:nth-child(4) { animation-delay: 0.4s; }
+
+.promptCard::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), transparent 60%);
+    opacity: 0;
+    transition: opacity var(--transition-smooth);
+    border-radius: var(--radius-lg);
+}
+
+.promptCard:hover::before {
+    opacity: 1;
+}
+
+.promptCard:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-glow), 0 10px 30px rgba(0, 0, 0, 0.2);
+    transform: translateY(-4px) rotateX(2deg);
+}
+
+.promptCard:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.promptCard h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.promptCard p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    line-height: 1.4;
+}
